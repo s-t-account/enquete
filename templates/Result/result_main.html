@@ -1,0 +1,171 @@
+{% extends "Result/result_base.html" %}
+{% load static %}
+
+{% block title %}
+<title>回答結果 - enquete</title>
+{% endblock %}
+
+{% block search %}
+<!-- <form class="d-none d-md-inline-block form-inline ml-auto mr-0 mr-md-3 my-2 my-md-0">
+    <div class="input-group">
+        <input class="form-control" type="text" placeholder="Search for..." aria-label="Search" aria-describedby="basic-addon2" />
+        <div class="input-group-append">
+            <button class="btn btn-primary" type="button"><i class="fas fa-search"></i></button>
+        </div>
+    </div>
+</form> -->
+{% endblock %}
+
+{% block sidemenu %}
+<div id="layoutSidenav_nav">
+    <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+        
+        <div class="sb-sidenav-menu">
+            <div class="nav">
+                <div class="sb-sidenav-menu-heading">メイン</div>
+
+                <a class="nav-link" href="{% url 'Create:create_main' %}">
+                    <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    アンケート一覧
+                </a>
+
+                <div class="sb-sidenav-menu-heading">その他</div>
+                <a class="nav-link" href="{% url 'Create:create_new' %}">
+                    <div class="sb-nav-link-icon"><i class="fas fa-chart-area"></i></div>
+                    アンケート新規作成
+                </a>
+            </div>
+        </div>
+        <div class="sb-sidenav-footer">
+            <div class="small">Logged in as:</div>
+                {{ request.user.username }}
+        </div>
+    </nav>
+</div>
+{% endblock %}
+
+
+{% block body %}
+    <div class="p-4">
+        <ul class="nav nav-tabs nav-fill">
+            <li class="nav-item">
+                <a class="nav-link active" href="#">
+                    　個別回答　　
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'Create:Result:result_dashboard' question.url_token %}">
+                    ダッシュボード
+                </a>
+            </li>
+        </ul>
+
+        <div class="tab-content-area">
+
+            <!-- 
+            回答選択画面 
+            -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+
+                <!-- 左矢印（前の回答へ） -->
+                {% if prev_session %}
+                    <a href="{% url 'Create:Result:result_main' question.url_token prev_session.id %}"
+                    class="btn btn-outline-primary nav-arrow">
+                        ←
+                    </a>
+                {% else %}
+                    <button class="btn btn-outline-secondary nav-arrow" disabled>←</button>
+                {% endif %}
+
+                <!-- 回答番号 -->
+                <h5 class="ml-5 mr-5"
+                style="color:white;">
+                    回答 {{ current_number }} / {{ total_count }}
+                </h5>
+
+                <!-- 右矢印（次の回答へ） -->
+                {% if next_session %}
+                    <a href="{% url 'Create:Result:result_main' question.url_token next_session.id %}"
+                    class="btn btn-outline-primary nav-arrow">
+                        →
+                    </a>
+                {% else %}
+                    <button class="btn btn-outline-secondary nav-arrow" disabled>→</button>
+                {% endif %}
+
+            </div>
+
+            <!-- 
+            回答表示画面
+            -->
+            <div class="card my-4">
+                <div class="card-body">
+
+                    <h1 class="mt-4 text-center">{{ question.title }}</h1>
+                    <h5 class="mt-4 ml-5 mr-5">{{ question.description }}</h5>
+
+                    <hr>
+
+                    {% for detail in detail_list %}
+
+                        <!-- 設問タイトル -->
+                        <h5 class="mb-2 text-center">{{ detail.title }}</h5>
+                        <p class="ml-5 mr-5 text-center">{{ detail.description }}</p>
+
+                        <!-- 回答一覧 -->
+                        {% if detail.answer_list %}
+                            {% if detail.component.name == "単一選択" %}
+                                <div class="ml-5 mr-5 mb-3">
+                                    {% for choice in detail.choice_list %}
+                                        <div class="ml-5 mr-5 form-check">
+                                            <input class="form-check-input result-check"
+                                                type="radio"
+                                                disabled
+                                                {% if choice.id|stringformat:"s" in detail.selected_ids %}
+                                                    checked
+                                                {% endif %}>
+                                            <label class="form-check-label">
+                                                {{ choice.text }}
+                                            </label>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% elif detail.component.name == "複数選択" %}
+                                <div class="ml-5 mr-5 mb-3">
+                                    {% for choice in detail.choice_list %}
+                                        <div class="ml-5 mr-5 form-check">
+                                            <input class="form-check-input result-check"
+                                                type="checkbox"
+                                                disabled
+                                                {% if choice.id|stringformat:"s" in detail.selected_ids %}
+                                                    checked
+                                                {% endif %}>
+                                            <label class="form-check-label">
+                                                {{ choice.text }}
+                                            </label>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <ul class="ml-5 mr-5 list-group mb-3">
+                                    {% for answer in detail.answer_list %}
+                                        <li class="ml-5 mr-5 list-group-item">
+                                            {{ answer.answer }}
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        {% endif %}
+
+                        {% if not forloop.last %}
+                            <hr>
+                        {% endif %}
+
+                    {% endfor %}
+
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

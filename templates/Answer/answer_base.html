@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block navbar %}
+<!-- 記載なし -->
+{% endblock %}
+
+{% block main %}
+    <div class="container-fluid" style="padding-top: 70px;">
+        <div class="mx-auto col-12 col-md-10 col-lg-8" style="height: 100vh; overflow-y: auto;">
+            {% block body %}
+
+            {% endblock %}
+            <footer class="py-4 bg-light mt-auto">
+                <div class="container-fluid">
+                    <div class="d-flex align-items-center justify-content-between small">
+                        <div class="text-muted">Copyright &copy; enquete 2026</div>
+                        <div>
+                            <a href="#">Privacy Policy</a>
+                            &middot;
+                            <a href="#">Terms &amp; Conditions</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+{% endblock %}

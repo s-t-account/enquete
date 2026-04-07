@@ -1,0 +1,119 @@
+/* 
+ログイン画面 
+*/
+/* 背景（bg-primary）をダークに */
+.bg-primary {
+    background-color: #1f2937 !important;  /* ダークグレー */
+}
+
+/* ボタン（btn-primary）をダークに */
+.btn-primary {
+    background-color: #374151 !important;  /* もう少し明るいダーク */
+    border-color: #374151 !important;
+}
+
+/* ホバー時の色 */
+.btn-primary:hover {
+    background-color: #4b5563 !important;
+    border-color: #4b5563 !important;
+}
+
+
+/* 
+管理メインページのボタンの色
+ */
+.btn-edit {
+    background-color: #3d97b3; /* 水色 */
+    color: white;
+}
+
+.btn-answer {
+    background-color: #857892; /* 紫色 */
+    color: white;
+}
+
+.btn-result {
+    background-color: #41927b; /* 黄緑 */
+    color: white;
+}
+
+.btn-delete-custom {
+    background-color: #cf5479; /* 桃色 */
+    color: white;
+}
+
+
+
+/* 
+結果表示ページのタブ 
+*/
+/* ▼ タブ（非アクティブ） */
+.nav-tabs .nav-link {
+    background-color: none;
+    color: #343a40;
+    border: 2px solid #343a40;
+    border-bottom: none;
+    margin-right: 1px;
+    padding: 10px 14vw;
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+}
+
+/* ▼ タブ（アクティブ） */
+.nav-tabs .nav-link.active {
+    background-color: #343a40;
+    color: white;
+    border: none;
+    border-bottom: 2px solid #343a40;
+}
+
+/* ▼ タブ下の本文エリア（タブとつながる灰色背景） */
+.tab-content-area {
+    background-color: #343a40;
+    border: 2px solid #343a40;
+    padding: 25px;
+    border-bottom-left-radius: 3px;
+    border-bottom-right-radius: 3px;
+}
+
+
+/* ラジオボタン・チェックボックスの文字色を濃くする */
+.form-check-input[disabled] ~ .form-check-label,
+.form-check-input:disabled ~ .form-check-label {
+  color: #000000 !important;
+}
+
+/* 
+個別回答表示のヘッダー部分 
+*/
+/* 矢印ボタンの色を白に統一 */
+.nav-arrow {
+    color: #ffffff !important;          /* 文字色を白 */
+    border-color: #ffffff !important;   /* 枠線を白 */
+}
+
+/* hover 時も白いまま（背景色は変えない） */
+.nav-arrow:hover {
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+    background-color: rgba(255,255,255,0.1) !important; /* 少しだけ白背景を足す（好み） */
+}
+
+/* disabled の場合（グレーにしたいならここで調整） */
+.nav-arrow:disabled {
+    color: #cccccc !important;
+    border-color: #cccccc !important;
+}
+
+/* 
+ダッシュボード
+*/
+.chart-card {
+    aspect-ratio: 1 / 1;   /* ★ 正方形にする */
+    overflow-y: auto;      /* 内容が溢れたらスクロール */
+}
+.chart-card canvas {
+    width: 100%;
+    height: 100%;   /* ★ maintainAspectRatio: false とセットで効く */
+}
+

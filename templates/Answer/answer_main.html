@@ -1,0 +1,89 @@
+{% extends "Answer/answer_base.html" %}
+{% load static %}
+
+{% block body %}
+    <h1 class="mt-4 text-center">{{ question.title }}</h1>
+    <h5 class="mt-4 ml-5 mr-5">{{ question.description }}</h5>
+    
+    <hr>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ formset.management_form }}
+
+        <div class="card mb-3">
+            <div class="card-body">
+                {% for detail in detail_list %}
+
+                    <!-- 質問文 -->
+                    <h5 class="mt-4 ml-5 mr-5">
+                        {{ detail.title }}
+                        {% if detail.required %}
+                            <span class="text-danger">*</span>
+                        {% endif %}
+                    </h5>
+                    <p class="ml-5 mr-5">{{ detail.description }}</p>
+
+                    <!-- 回答欄 -->
+                    {% if detail.component.name == "テキスト表示" %}
+                        <!-- 回答欄なし -->
+
+                    {% elif detail.component.name == "単一選択" %}
+                        <!-- ラジオボタン -->
+                        {% for choice in detail.choices.all %}
+                            <div class="form-check ml-5">
+                                <input class="form-check-input"
+                                    type="radio"
+                                    name="detail_{{ detail.id }}"
+                                    value="{{ choice.id }}">
+                                <label class="form-check-label">
+                                    {{ choice.text }}
+                                </label>
+                            </div>
+                        {% endfor %}
+
+                    {% elif detail.component.name == "複数選択" %}
+                        {% for choice in detail.choices.all %}
+                            <div class="form-check ml-5">
+                                <input class="form-check-input"
+                                    type="checkbox"
+                                    name="detail_{{ detail.id }}"
+                                    value="{{ choice.id }}">
+                                <label class="form-check-label">
+                                    {{ choice.text }}
+                                </label>
+                            </div>
+                        {% endfor %}
+
+                    {% elif detail.component.name == "自由記述" %}
+                        <!-- テキストエリア -->
+                        <div class="ml-5 mr-5">
+                            <textarea class="form-control"
+                                    name="detail_{{ detail.id }}"
+                                    rows="3"></textarea>
+                        </div>
+
+                    {% endif %}
+
+                    {% if detail.error_message %}
+                        <p class="text-danger ml-5">{{ detail.error_message }}</p>
+                    {% endif %}
+
+                    {% if not forloop.last %}
+                        <hr class="mt-4">
+                    {% endif %}
+
+                {% endfor %}
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+            回答を送信する
+        </button>
+    </form>
+
+    <hr>
+
+
+
+{% endblock %}

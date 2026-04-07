@@ -1,0 +1,113 @@
+{% extends "Result/result_base.html" %}
+{% load static %}
+
+{% block title %}
+<title>回答結果 - enquete</title>
+{% endblock %}
+
+{% block search %}
+<!-- <form class="d-none d-md-inline-block form-inline ml-auto mr-0 mr-md-3 my-2 my-md-0">
+    <div class="input-group">
+        <input class="form-control" type="text" placeholder="Search for..." aria-label="Search" aria-describedby="basic-addon2" />
+        <div class="input-group-append">
+            <button class="btn btn-primary" type="button"><i class="fas fa-search"></i></button>
+        </div>
+    </div>
+</form> -->
+{% endblock %}
+
+{% block sidemenu %}
+<div id="layoutSidenav_nav">
+    <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+        
+        <div class="sb-sidenav-menu">
+            <div class="nav">
+                <div class="sb-sidenav-menu-heading">メイン</div>
+
+                <a class="nav-link" href="{% url 'Create:create_main' %}">
+                    <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    アンケート一覧
+                </a>
+
+                <div class="sb-sidenav-menu-heading">その他</div>
+                <a class="nav-link" href="{% url 'Create:create_new' %}">
+                    <div class="sb-nav-link-icon"><i class="fas fa-chart-area"></i></div>
+                    アンケート新規作成
+                </a>
+            </div>
+        </div>
+        <div class="sb-sidenav-footer">
+            <div class="small">Logged in as:</div>
+                {{ request.user.username }}
+        </div>
+    </nav>
+</div>
+{% endblock %}
+
+
+{% block body %}
+    <div class="p-4">
+        <ul class="nav nav-tabs nav-fill">
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'Create:Result:result_main' question.url_token oldest_session.id %}">
+                    　個別回答　　
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link active" href="#">
+                    ダッシュボード
+                </a>
+            </li>
+        </ul>
+
+        <div class="tab-content-area">
+
+            <div class="row">
+                {% for chart in charts %}
+                    {% if chart.component_name in "単一選択 複数選択 自由記述" %}
+                        <div class="col-md-4">
+                            <div class="card my-4 chart-card">
+                                <div class="card-body">
+                                    <h5 class="mb-2 text-center">{{ chart.detail_title }}</h5>
+
+                                    {% if chart.component_name == "単一選択" %}
+                                        <script>
+                                            window.chartLabels_{{ chart.detail_id }} = {{ chart.labels|safe }};
+                                            window.chartData_{{ chart.detail_id }} = {{ chart.data|safe }};
+                                        </script>
+                                        <canvas id="chart_{{ chart.detail_id }}" data-type="pie"></canvas>
+
+                                    {% elif chart.component_name == "複数選択" %}
+                                        <script>
+                                            window.chartLabels_{{ chart.detail_id }} = {{ chart.labels|safe }};
+                                            window.chartData_{{ chart.detail_id }} = {{ chart.data|safe }};
+                                        </script>
+                                        <canvas id="chart_{{ chart.detail_id }}" data-type="bar"></canvas>
+
+                                    {% elif chart.component_name == "自由記述" %}
+                                        <ul class="list-group">
+                                            {% for text in chart.text_answers %}
+                                                <li class="list-group-item">{{ text }}</li>
+                                            {% empty %}
+                                                <li class="list-group-item text-muted">回答なし</li>
+                                            {% endfor %}
+                                        </ul>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}
